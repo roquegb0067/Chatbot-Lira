@@ -4,9 +4,8 @@ import json
 import base64
 import pyaudio
 import os
-import struct
 from dotenv import load_dotenv
-
+import socket, struct, numpy as np
 load_dotenv()
 API_KEY = os.getenv("GEMINI_API_KEY")
 
@@ -137,6 +136,21 @@ async def send_mic_audio(websocket):
     finally:
         mic_stream.stop_stream()
         mic_stream.close()
+        
+
+
+# lá em cima, fora da função
+viz_sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+VIZ_ADDR = ('127.0.0.1', 5000)
+
+def send_to_visual(audio_bytes):
+    # calcula o volume do chunk (0.0 a 1.0)
+    samples = np.frombuffer(audio_bytes, dtype=np.int16).astype(np.float32) / 32768.0
+    volume = float(np.sqrt(np.mean(samples**2))) # RMS
+    # manda volume + uns 64 samples pra desenhar a onda
+    viz_sock.sendto(struct.pack('f', volume), VIZ_ADDR)        
+        
+        
 # 2. RECEBIMENTO E REPRODUÇÃO
 async def receive_and_play_audio(websocket):
     speaker_stream = p.open(
@@ -164,6 +178,7 @@ async def receive_and_play_audio(websocket):
 
                 if inline_data.get("mimeType", "").startswith("audio/pcm"):
                     audio_bytes = base64.b64decode(inline_data["data"])
+                    send_to_visual(audio_bytes)
                     await asyncio.to_thread(speaker_stream.write, audio_bytes)
 
             if server_content.get("turnComplete"):
