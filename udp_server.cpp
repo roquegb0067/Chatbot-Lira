@@ -13,7 +13,7 @@ namespace ui { // Agrupa constantes e funções visuais do terminal
 constexpr const char* RESET   = "\033[0m";        // Reseta cor e estilo para o padrão
 constexpr const char* BOLD    = "\033[1m";        // Ativa negrito
 constexpr const char* CIANO   = "\033[36m";       // Cor ciano para bordas/título
-constexpr const char* VERDE   = "\033[32m";       // Cor verde para volume baixo/médio
+constexpr const char* VERDE   = "\033[1;34m";       // Cor verde para volume baixo/médio
 constexpr const char* AMARELO = "\033[33m";       // Cor amarela para volume alto
 constexpr const char* VERM    = "\033[31m";       // Cor vermelha para pico/erros
 constexpr const char* CINZA   = "\033[90m";       // Cor cinza para vazio e rodapé
@@ -21,7 +21,7 @@ constexpr const char* LIMPAR  = "\033[2J\033[H";  // Limpa a tela e joga o curso
 
 std::string barra_volume(float vol, int largura = 30) { // Monta a barra colorida de volume
     float v = std::clamp(vol, 0.0f, 1.0f);             // Garante volume entre 0.0 e 1.0
-    int preenchidos = static_cast<int>(v * largura);   // Quantos caracteres "#" ficam acesos
+    int preenchidos = static_cast<int>(v *2* largura);   // Quantos caracteres "#" ficam acesos
 
     std::string bar;                                   // String que acumula a barra ANSI
     for (int i = 0; i < largura; ++i) {                // Percorre cada coluna da barra
