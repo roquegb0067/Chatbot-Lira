@@ -13,7 +13,7 @@ namespace ui { // Agrupa constantes e funções visuais do terminal
 constexpr const char* RESET   = "\033[0m";        // Reseta cor e estilo para o padrão
 constexpr const char* BOLD    = "\033[1m";        // Ativa negrito
 constexpr const char* CIANO   = "\033[36m";       // Cor ciano para bordas/título
-constexpr const char* VERDE   = "\033[1;34m";       // Cor verde para volume baixo/médio
+constexpr const char* VERDE   = "\033[36m";       // Cor verde para volume baixo/médio
 constexpr const char* AMARELO = "\033[33m";       // Cor amarela para volume alto
 constexpr const char* VERM    = "\033[31m";       // Cor vermelha para pico/erros
 constexpr const char* CINZA   = "\033[90m";       // Cor cinza para vazio e rodapé
