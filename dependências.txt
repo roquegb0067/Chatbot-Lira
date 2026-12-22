@@ -1,0 +1,19 @@
+BASH:
+clang++ -std=c++17 main.cpp -o Gemini \
+  -I"$PREFIX/include" \
+  -L"$PREFIX/lib" \
+  -lixwebsocket -lportaudio -lssl -lcrypto -lz -lpthread
+;
+
+CLONE:
+git clone https://github.com/machinezone/IXWebSocket.git
+cd IXWebSocket
+mkdir build && cd build
+cmake -DUSE_TLS=1 -DCMAKE_INSTALL_PREFIX=$PREFIX ..
+make -j$(nproc)
+make install
+;
+
+CORREÇÃO DE ERRO:
+sed -i 's/using json = namespace nlohmann;.*/namespace json = nlohmann;/' main.cpp
+;
